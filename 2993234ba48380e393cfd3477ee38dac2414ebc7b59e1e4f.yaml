@@ -1,0 +1,207 @@
+# KIM 5合1: maflya(sub1) + 4 free; single AUTO group across all 5, no KIM/FREE split
+mixed-port: 7890
+ipv6: false
+allow-lan: false
+mode: rule
+log-level: warning
+unified-delay: true
+tcp-concurrent: true
+keep-alive-interval: 30
+global-client-fingerprint: chrome
+dns:
+  enable: true
+  respect-rules: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+  - +.msftconnecttest.com
+  - +.msftncsi.com
+  - localhost.ptlogin2.qq.com
+  - +.muse.ai
+  - +.meta.ai
+  - +.facebook.com
+  - +.fbcdn.net
+  - +.instagram.com
+  - +.threads.com
+  - +.meta.com
+  - +.messenger.com
+  - +.fb.com
+  - +.whatsapp.net
+  - +.threads.net
+  - '*'
+  - +.lan
+  - +.local
+  - +.home.arpa
+  - +.pool.ntp.org
+  - time.*.com
+  - ntp.*.com
+  - +.ntp.org.cn
+  - stun.*.*
+  - stun.*.*.*
+  - +.push.apple.com
+  - captive.apple.com
+  - connectivitycheck.gstatic.com
+  - connectivitycheck.android.com
+  - localhost.sec.qq.com
+  - +.whatsapp.com
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  nameserver:
+  - https://dns.alidns.com/dns-query
+  - https://doh.pub/dns-query
+  proxy-server-nameserver:
+  - https://dns.alidns.com/dns-query
+  nameserver-policy:
+    geosite:cn,private:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+    geosite:geolocation-!cn:
+    - https://cloudflare-dns.com/dns-query
+    - https://dns.google/dns-query
+    ? +.muse.ai,+.meta.ai,+.meta.com,+.facebook.com,+.fbcdn.net,+.instagram.com,+.threads.com,+.threads.net,+.whatsapp.net,+.whatsapp.com,+.messenger.com,+.fb.com
+    : - https://cloudflare-dns.com/dns-query
+      - https://dns.google/dns-query
+    geosite:private:
+    - system
+sniffer:
+  enable: true
+  parse-pure-ip: true
+  skip-domain:
+  - +.muse.ai
+  - +.meta.ai
+  - +.meta.com
+  - +.messenger.com
+  - +.fb.com
+  - +.whatsapp.net
+  - Mijia Cloud
+  - +.push.apple.com
+  - +.facebook.com
+  - +.instagram.com
+  - +.threads.com
+  - +.threads.net
+  sniff:
+    HTTP:
+      ports:
+      - 80
+      - 8080-8880
+    TLS:
+      ports:
+      - 443
+      - 8443
+    QUIC:
+      ports:
+      - 443
+      - 8443
+  override-destination: false
+  force-dns-mapping: true
+proxy-providers:
+  sub1:
+    type: http
+    url: https://sub.maflya.com/
+    interval: 3600
+    path: ./providers/sub1.yaml
+    health-check:
+      enable: false
+    exclude-filter: 过期|剩余流量|流量重置|套餐到期|到期时间|官网|订阅链接|通知|获取时间|★|节点订阅|[2-9](\.\d+)?倍|1\d倍
+  free1-looomix:
+    type: http
+    url: https://cdn.jsdelivr.net/gh/looomix/Node-Configs@main/configs/clash/fast.yaml
+    interval: 21600
+    path: ./providers/free1-looomix.yaml
+    exclude-filter: 过期|剩余流量|流量重置|套餐到期|到期时间|官网|订阅链接|通知|获取时间|★|节点订阅|[2-9](\.\d+)?倍|1\d倍
+    health-check:
+      enable: false
+  free2-awesome:
+    type: http
+    url: https://cdn.jsdelivr.net/gh/awesome-vpn/awesome-vpn@master/clash.yaml
+    interval: 21600
+    path: ./providers/free2-awesome.yaml
+    exclude-filter: 过期|剩余流量|流量重置|套餐到期|到期时间|官网|订阅链接|通知|获取时间|★|节点订阅|[2-9](\.\d+)?倍|1\d倍|\|\s*\d{1,2}ms
+    health-check:
+      enable: false
+    filter: 香港|台湾|台灣|日本|新加坡|美国|美國|韩国|韓國|英国|英國|德国|德國|法国|法國|荷兰|荷蘭|加拿大|Hong Kong|Taiwan|Japan|Singapore|United
+      States|Korea|United Kingdom|Germany|France|Netherlands|Canada|🇭🇰|🇹🇼|🇯🇵|🇸🇬|🇺🇸|🇰🇷|🇬🇧|🇩🇪|🇫🇷|🇳🇱|🇨🇦|(^|[^A-Za-z])(HK|TW|JP|SG|US|KR|GB|DE|FR|NL|CA)([^A-Za-z]|$)
+  free3-haiwanai:
+    type: http
+    url: https://cdn.jsdelivr.net/gh/haiwanai/free-nodes@main/sub.yaml
+    interval: 21600
+    path: ./providers/free3-haiwanai.yaml
+    exclude-filter: 过期|剩余流量|流量重置|套餐到期|到期时间|官网|订阅链接|通知|获取时间|★|节点订阅|[2-9](\.\d+)?倍|1\d倍|\|\s*\d{1,2}ms
+    health-check:
+      enable: false
+    filter: 香港|台湾|台灣|日本|新加坡|美国|美國|韩国|韓國|英国|英國|德国|德國|法国|法國|荷兰|荷蘭|加拿大|Hong Kong|Taiwan|Japan|Singapore|United
+      States|Korea|United Kingdom|Germany|France|Netherlands|Canada|🇭🇰|🇹🇼|🇯🇵|🇸🇬|🇺🇸|🇰🇷|🇬🇧|🇩🇪|🇫🇷|🇳🇱|🇨🇦|(^|[^A-Za-z])(HK|TW|JP|SG|US|KR|GB|DE|FR|NL|CA)([^A-Za-z]|$)
+  free4-passionsu:
+    type: http
+    url: https://cdn.jsdelivr.net/gh/passionsu-su/free-nodes@main/clashmi/clashmi.yaml
+    interval: 21600
+    path: ./providers/free4-passionsu.yaml
+    exclude-filter: 过期|剩余流量|流量重置|套餐到期|到期时间|官网|订阅链接|通知|获取时间|★|节点订阅|[2-9](\.\d+)?倍|1\d倍
+    health-check:
+      enable: false
+    filter: \|\s*([12]\d\d|300)ms
+proxy-groups:
+- name: PROXY
+  type: select
+  proxies:
+  - AUTO
+  - DIRECT
+  use: &id001
+  - sub1
+  - free1-looomix
+  - free2-awesome
+  - free3-haiwanai
+  - free4-passionsu
+- name: AUTO
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 100
+  lazy: false
+  use: *id001
+- name: VOICE
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 100
+  lazy: false
+  use:
+  - sub1
+rules:
+- DOMAIN-SUFFIX,muse.ai,VOICE
+- DOMAIN-SUFFIX,meta.ai,VOICE
+- DOMAIN-SUFFIX,meta.com,VOICE
+- DOMAIN-SUFFIX,facebook.com,VOICE
+- DOMAIN-SUFFIX,fbcdn.net,VOICE
+- DOMAIN-SUFFIX,instagram.com,VOICE
+- DOMAIN-SUFFIX,threads.com,VOICE
+- DOMAIN-SUFFIX,threads.net,VOICE
+- DOMAIN-SUFFIX,whatsapp.net,VOICE
+- DOMAIN-SUFFIX,whatsapp.com,VOICE
+- DOMAIN-SUFFIX,messenger.com,VOICE
+- DOMAIN-SUFFIX,fb.com,VOICE
+- DOMAIN-REGEX,(^|\.)(stun|turn)[0-9]*\.,VOICE
+- AND,((NETWORK,UDP),(DST-PORT,3478)),VOICE
+- AND,((NETWORK,UDP),(DST-PORT,5349)),VOICE
+- AND,((NETWORK,UDP),(DST-PORT,19302-19309)),VOICE
+- GEOIP,private,DIRECT,no-resolve
+- DOMAIN-SUFFIX,local,DIRECT
+- DOMAIN-SUFFIX,lan,DIRECT
+- DOMAIN-SUFFIX,home.arpa,DIRECT
+- GEOSITE,cn,DIRECT
+- GEOIP,CN,DIRECT
+- GEOSITE,category-ads-all,REJECT
+- AND,((NETWORK,UDP),(DST-PORT,1-442)),VOICE
+- AND,((NETWORK,UDP),(DST-PORT,444-65535)),VOICE
+- AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
+- MATCH,PROXY
+geodata-mode: true
+geo-auto-update: true
+geo-update-interval: 24
+geox-url:
+  geoip: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.dat
+  geosite: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite.dat
+  mmdb: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.metadb
+  asn: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/GeoLite2-ASN.mmdb

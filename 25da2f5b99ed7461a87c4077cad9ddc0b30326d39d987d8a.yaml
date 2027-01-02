@@ -1,4 +1,4 @@
-# KIM 二号纯免费: alt4 free only, no maflya; BALANCE+FALLBACK+region+VOICE free
+# KIM 二号: 5条免费订阅合1, 单AUTO跨5条自动选最快, 不固定主源
 mixed-port: 7890
 ipv6: false
 allow-lan: false
@@ -129,67 +129,33 @@ proxy-providers:
     exclude-filter: 过期|剩余流量|流量重置|套餐到期|到期时间|官网|订阅链接|通知|获取时间|★|节点订阅|[2-9](\.\d+)?倍|1\d倍|\|\s*\d{1,2}ms
     health-check:
       enable: false
+  alt5-zhuhaiuk:
+    type: http
+    url: https://cdn.jsdelivr.net/gh/zhuhaiuk/free-nodes@main/clash_config.yaml
+    interval: 21600
+    path: ./providers2/alt5-zhuhaiuk.yaml
+    exclude-filter: 过期|剩余流量|流量重置|套餐到期|到期时间|官网|订阅链接|通知|获取时间|★|节点订阅|[2-9](\.\d+)?倍|1\d倍|\|\s*\d{1,2}ms
+    health-check:
+      enable: false
 proxy-groups:
 - name: PROXY
   type: select
   proxies:
-  - BALANCE
-  - FALLBACK
-  - HK
-  - JP
-  - SG
-  - US
+  - AUTO
   - DIRECT
   use: &id001
   - alt1-au1rxx
   - alt2-ermaozi
   - alt3-ruk1ng
   - alt4-fuyujie
-- name: BALANCE
-  type: load-balance
-  strategy: consistent-hashing
-  url: http://www.gstatic.com/generate_204
-  interval: 240
-  lazy: false
-  use: *id001
-- name: FALLBACK
-  type: fallback
-  url: http://www.gstatic.com/generate_204
-  interval: 240
-  lazy: false
-  use: *id001
-- name: HK
+  - alt5-zhuhaiuk
+- name: AUTO
   type: url-test
   url: http://www.gstatic.com/generate_204
-  interval: 240
-  tolerance: 80
+  interval: 300
+  tolerance: 100
   lazy: false
   use: *id001
-  filter: 香港|Hong Kong|🇭🇰|(^|[^A-Za-z])HK([^A-Za-z]|$)
-- name: JP
-  type: url-test
-  url: http://www.gstatic.com/generate_204
-  interval: 240
-  tolerance: 80
-  lazy: false
-  use: *id001
-  filter: 日本|Japan|🇯🇵|(^|[^A-Za-z])JP([^A-Za-z]|$)
-- name: SG
-  type: url-test
-  url: http://www.gstatic.com/generate_204
-  interval: 240
-  tolerance: 80
-  lazy: false
-  use: *id001
-  filter: 新加坡|Singapore|🇸🇬|(^|[^A-Za-z])SG([^A-Za-z]|$)
-- name: US
-  type: url-test
-  url: http://www.gstatic.com/generate_204
-  interval: 240
-  tolerance: 80
-  lazy: false
-  use: *id001
-  filter: 美国|美國|United States|🇺🇸|(^|[^A-Za-z])US([^A-Za-z]|$)
 - name: VOICE
   type: url-test
   url: http://www.gstatic.com/generate_204
@@ -198,18 +164,18 @@ proxy-groups:
   lazy: false
   use: *id001
 rules:
-- DOMAIN-SUFFIX,muse.ai,FALLBACK
-- DOMAIN-SUFFIX,meta.ai,FALLBACK
-- DOMAIN-SUFFIX,meta.com,FALLBACK
-- DOMAIN-SUFFIX,facebook.com,FALLBACK
-- DOMAIN-SUFFIX,fbcdn.net,FALLBACK
-- DOMAIN-SUFFIX,instagram.com,FALLBACK
-- DOMAIN-SUFFIX,threads.com,FALLBACK
-- DOMAIN-SUFFIX,threads.net,FALLBACK
-- DOMAIN-SUFFIX,whatsapp.net,FALLBACK
-- DOMAIN-SUFFIX,whatsapp.com,FALLBACK
-- DOMAIN-SUFFIX,messenger.com,FALLBACK
-- DOMAIN-SUFFIX,fb.com,FALLBACK
+- DOMAIN-SUFFIX,muse.ai,VOICE
+- DOMAIN-SUFFIX,meta.ai,VOICE
+- DOMAIN-SUFFIX,meta.com,VOICE
+- DOMAIN-SUFFIX,facebook.com,VOICE
+- DOMAIN-SUFFIX,fbcdn.net,VOICE
+- DOMAIN-SUFFIX,instagram.com,VOICE
+- DOMAIN-SUFFIX,threads.com,VOICE
+- DOMAIN-SUFFIX,threads.net,VOICE
+- DOMAIN-SUFFIX,whatsapp.net,VOICE
+- DOMAIN-SUFFIX,whatsapp.com,VOICE
+- DOMAIN-SUFFIX,messenger.com,VOICE
+- DOMAIN-SUFFIX,fb.com,VOICE
 - DOMAIN-REGEX,(^|\.)(stun|turn)[0-9]*\.,VOICE
 - AND,((NETWORK,UDP),(DST-PORT,3478)),VOICE
 - AND,((NETWORK,UDP),(DST-PORT,5349)),VOICE

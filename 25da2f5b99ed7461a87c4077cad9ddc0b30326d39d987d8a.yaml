@@ -97,11 +97,11 @@ sniffer:
   override-destination: false
   force-dns-mapping: true
 proxy-providers:
-  alt1-au1rxx:
+  alt1-f0rc3run:
     type: http
-    url: https://cdn.jsdelivr.net/gh/Au1rxx/free-vpn-subscriptions@main/output/clash.yaml
+    url: https://cdn.jsdelivr.net/gh/F0rc3Run/F0rc3Run@main/Best-Results/clash.yaml
     interval: 21600
-    path: ./providers2/alt1-au1rxx.yaml
+    path: ./providers2/alt1-f0rc3run.yaml
     exclude-filter: 过期|剩余流量|流量重置|套餐到期|到期时间|官网|订阅链接|通知|获取时间|★|节点订阅|[2-9](\.\d+)?倍|1\d倍|\|\s*\d{1,2}ms
     health-check:
       enable: false
@@ -144,7 +144,7 @@ proxy-groups:
   - AUTO
   - DIRECT
   use: &id001
-  - alt1-au1rxx
+  - alt1-f0rc3run
   - alt2-ermaozi
   - alt3-ruk1ng
   - alt4-fuyujie

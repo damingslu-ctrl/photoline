@@ -1,4 +1,4 @@
-# KIM 5合1二号: maflya + alt4 free; BALANCE load-balance + FALLBACK + region groups
+# KIM 二号纯免费: alt4 free only, no maflya; BALANCE+FALLBACK+region+VOICE free
 mixed-port: 7890
 ipv6: false
 allow-lan: false
@@ -97,14 +97,6 @@ sniffer:
   override-destination: false
   force-dns-mapping: true
 proxy-providers:
-  sub1:
-    type: http
-    url: https://sub.maflya.com/
-    interval: 3600
-    path: ./providers/sub1.yaml
-    health-check:
-      enable: false
-    exclude-filter: 过期|剩余流量|流量重置|套餐到期|到期时间|官网|订阅链接|通知|获取时间|★|节点订阅|[2-9](\.\d+)?倍|1\d倍
   alt1-au1rxx:
     type: http
     url: https://cdn.jsdelivr.net/gh/Au1rxx/free-vpn-subscriptions@main/output/clash.yaml
@@ -149,7 +141,6 @@ proxy-groups:
   - US
   - DIRECT
   use: &id001
-  - sub1
   - alt1-au1rxx
   - alt2-ermaozi
   - alt3-ruk1ng
@@ -160,11 +151,7 @@ proxy-groups:
   url: http://www.gstatic.com/generate_204
   interval: 240
   lazy: false
-  use:
-  - alt1-au1rxx
-  - alt2-ermaozi
-  - alt3-ruk1ng
-  - alt4-fuyujie
+  use: *id001
 - name: FALLBACK
   type: fallback
   url: http://www.gstatic.com/generate_204
@@ -209,8 +196,7 @@ proxy-groups:
   interval: 300
   tolerance: 100
   lazy: false
-  use:
-  - sub1
+  use: *id001
 rules:
 - DOMAIN-SUFFIX,muse.ai,FALLBACK
 - DOMAIN-SUFFIX,meta.ai,FALLBACK
